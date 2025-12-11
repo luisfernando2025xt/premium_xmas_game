@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VIP Xmas: Santa's Secret Vault 🎁</title>
+<style>
+  body {
+    background: #0b0b2f;
+    font-family: 'Arial', sans-serif;
+    color: #fff;
+    text-align: center;
+    padding: 30px;
+  }
+  h1 { color: #ffd700; font-size: 2.5em; }
+  #vault {
+    margin: 20px auto;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+  }
+  .vault-slot {
+    width: 60px;
+    height: 60px;
+    background: #1a1a4d;
+    border: 3px solid #ffd700;
+    border-radius: 10px;
+    font-size: 2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .vault-slot:hover { transform: scale(1.2); }
+  #message {
+    margin-top: 30px;
+    min-height: 50px;
+    font-size: 1.2em;
+    color: #00ff99;
+  }
+  .game-btn {
+    margin-top: 20px;
+    padding: 10px 25px;
+    font-size: 1em;
+    cursor: pointer;
+    background: #ffd700;
+    border: none;
+    border-radius: 5px;
+  }
+</style>
+</head>
+<body>
+<h1>🎄 VIP Xmas: Santa's Secret Vault 🎁</h1>
+<p>Guess the correct 4-emoji combination to unlock Santa's VIP secrets!</p>
+
+<div id="vault">
+  <div class="vault-slot" data-index="0">🎁</div>
+  <div class="vault-slot" data-index="1">🎁</div>
+  <div class="vault-slot" data-index="2">🎁</div>
+  <div class="vault-slot" data-index="3">🎁</div>
+</div>
+
+<div id="message"></div>
+<button class="game-btn" id="resetBtn">Restart Vault</button>
+
+<script>
+const vaultSlots = document.querySelectorAll('.vault-slot');
+const message = document.getElementById('message');
+const resetBtn = document.getElementById('resetBtn');
+
+const emojiOptions = ["🎄","🎅","❄️","🌟","🎁"];
+const vipTips = [
+  "💡 VIP Tip: Visualization is the key to success!",
+  "💡 VIP Tip: Focus on one big goal today.",
+  "💡 VIP Tip: Consistency compounds wealth!",
+  "💡 VIP Tip: Celebrate small wins, they build momentum.",
+  "💡 VIP Tip: Surround yourself with winners."
+];
+
+// Random VIP combination (indexes)
+const combination = [];
+while(combination.length < 4){
+  combination.push(Math.floor(Math.random()*emojiOptions.length));
+}
+
+vaultSlots.forEach(slot => {
+  slot.addEventListener("click", () => {
+    const randomEmoji = emojiOptions[Math.floor(Math.random()*emojiOptions.length)];
+    slot.innerText = randomEmoji;
+    checkVault();
+  });
+});
+
+function checkVault(){
+  const current = Array.from(vaultSlots).map(s => emojiOptions.indexOf(s.innerText));
+  let correctCount = 0;
+  current.forEach((val,i)=>{
+    if(val === combination[i]) correctCount++;
+  });
+
+  if(correctCount === 4){
+    message.innerText = "🏆 Amazing! VIP Secrets Unlocked! 🎁 " + vipTips[Math.floor(Math.random()*vipTips.length)];
+  } else {
+    message.innerText = `😆 Keep trying! You got ${correctCount}/4 correct. VIP Hint: ` + vipTips[Math.floor(Math.random()*vipTips.length)];
+  }
+}
+
+resetBtn.addEventListener("click", ()=>{
+  vaultSlots.forEach(s => s.innerText = "🎁");
+  message.innerText = "";
+});
+</script>
+</body>
+</html>
