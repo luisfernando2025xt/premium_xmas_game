@@ -51,7 +51,7 @@
 </head>
 <body>
 <h1>🎄 VIP Xmas: Santa's Secret Vault 🎁</h1>
-<p>Guess the correct 4-emoji combination to unlock Santa's VIP secrets!</p>
+<p>Click each slot to cycle the emoji and unlock Santa's VIP secrets!</p>
 
 <div id="vault">
   <div class="vault-slot" data-index="0">🎁</div>
@@ -83,18 +83,22 @@ while(combination.length < 4){
   combination.push(Math.floor(Math.random()*emojiOptions.length));
 }
 
+// Track current emoji per slot
+const currentIndexes = [0,0,0,0];
+
+// Cycle emoji on click
 vaultSlots.forEach(slot => {
   slot.addEventListener("click", () => {
-    const randomEmoji = emojiOptions[Math.floor(Math.random()*emojiOptions.length)];
-    slot.innerText = randomEmoji;
+    const i = parseInt(slot.dataset.index);
+    currentIndexes[i] = (currentIndexes[i]+1) % emojiOptions.length;
+    slot.innerText = emojiOptions[currentIndexes[i]];
     checkVault();
   });
 });
 
 function checkVault(){
-  const current = Array.from(vaultSlots).map(s => emojiOptions.indexOf(s.innerText));
   let correctCount = 0;
-  current.forEach((val,i)=>{
+  currentIndexes.forEach((val,i)=>{
     if(val === combination[i]) correctCount++;
   });
 
@@ -105,8 +109,10 @@ function checkVault(){
   }
 }
 
+// Restart
 resetBtn.addEventListener("click", ()=>{
-  vaultSlots.forEach(s => s.innerText = "🎁");
+  currentIndexes.fill(0);
+  vaultSlots.forEach(slot => slot.innerText = "🎁");
   message.innerText = "";
 });
 </script>
